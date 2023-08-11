@@ -6,6 +6,14 @@ Zigbee 3.0 USB Dongle USB into Hyper-V HA-VM
 
 Powershell (Admin rights):
 
-Dismount-VMHostAssignableDevice -force -LocationPath "PCIROOT(0)#PCI(0201)#PCI(0000)#USBROOT(0)#USB(11)"
+$pnpdevs = Get-PnpDevice | Where-Object {$_.Present -eq $true} | Where-Object{$_.Class -eq "Ports"}
 
-Add-VMAssignableDevice -LocationPath "PCIROOT(0)#PCI(0201)#PCI(0000)#USBROOT(0)#USB(11)" -VMname HomeAssistant
+Disable-PnpDevice -InstanceId $pnpdevs[1].InstanceId -Confirm:$false
+
+$locationpath = ($pnpdevs[1] | Get-PnpDeviceProperty DEVPKEY_Device_LocationPaths).data[0]
+
+Dismount-VmHostAssignableDevice -locationpath $locationpath -force -verbode
+
+Add-VMAssignableDevice -LocationPath $locationpath -VMname HomeAssistant
+
+
