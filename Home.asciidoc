@@ -12,7 +12,7 @@ Powershell (Admin rights):
 
 "$locationpath = ($pnpdevs[1] | Get-PnpDeviceProperty DEVPKEY_Device_LocationPaths).data[0]"
 
-"Dismount-VmHostAssignableDevice -locationpath $locationpath -force -verbode"
+"Dismount-VmHostAssignableDevice -locationpath $locationpath -force -verbose"
 
 "Add-VMAssignableDevice -LocationPath $locationpath -VMname HomeAssistant"
 
